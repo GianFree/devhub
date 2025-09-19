@@ -182,9 +182,43 @@ devhub-mcp --test
 devhub-mcp
 ```
 
-### Claude Desktop Configuration
+### Claude Code Configuration
 
-Add DevHub to your Claude Desktop configuration (`~/.config/claude-desktop/claude_desktop_config.json`):
+DevHub includes automatic MCP configuration for Claude Code via the `.mcp.json` file in the project root.
+
+#### Option 1: Automatic Project Configuration (Recommended)
+The project includes `.mcp.json` which automatically configures the MCP server when you open Claude Code in this directory:
+
+```json
+{
+  "mcpServers": {
+    "devhub": {
+      "command": "uv",
+      "args": ["run", "devhub-mcp"],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}
+```
+
+#### Option 2: Manual Configuration via CLI
+For user-specific or global configuration:
+
+```bash
+# Add to current project (local scope)
+claude mcp add devhub uv run devhub-mcp
+
+# Add globally (user scope - all projects)
+claude mcp add devhub --scope user uv run devhub-mcp
+
+# Verify configuration
+claude mcp list
+```
+
+#### Option 3: Claude Desktop Configuration
+For Claude Desktop (not Claude Code), add to `~/.config/claude-desktop/claude_desktop_config.json`:
 
 ```json
 {
